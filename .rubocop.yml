@@ -1,0 +1,107 @@
+plugins:
+  - rubocop-rails
+  - rubocop-factory_bot
+  - rubocop-rspec_rails
+  - rubocop-rspec
+
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  Exclude:
+    - db/**/*
+    - bin/*
+    - .simplecov
+    - tmp/**/*
+    - vendor/**/*
+    - vendor/bundle/**/*
+
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_fixed_indentation
+
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: indented
+
+Layout/MultilineOperationIndentation:
+  EnforcedStyle: indented
+
+Layout/FirstHashElementIndentation:
+  EnforcedStyle: consistent
+
+Layout/LineLength:
+  Max: 92
+  AllowedPatterns:
+    - '^\s*describe\s.+\sdo$'
+    - '^\s*it\s.+\sdo$'
+    - '^\s*context\s.+\sdo$'
+    - '^ *# '
+
+Lint/AmbiguousBlockAssociation:
+  AllowedMethods:
+    - not_change
+
+Lint/MissingSuper:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+
+Style/Documentation:
+  Enabled: false
+
+Style/AsciiComments:
+  Exclude:
+    - features/**/*
+
+Style/BlockDelimiters:
+  AllowedMethods: []
+
+Naming/AsciiIdentifiers:
+  Exclude:
+    - features/**/*
+
+Naming/PredicatePrefix:
+  AllowedMethods:
+    - is_a?
+    - has_functionality?
+
+Naming/VariableNumber:
+  Enabled: false
+
+Metrics/BlockLength:
+  Enabled: false
+
+Metrics/AbcSize:
+  Max: 24
+  Exclude:
+    - lib/**/*
+
+Metrics/MethodLength:
+  Max: 20
+  Exclude:
+    - spec/**/*
+
+Metrics/ClassLength:
+  Enabled: false
+
+Metrics/ModuleLength:
+  Enabled: false
+
+Rails/SkipsModelValidations:
+  Enabled: false
+
+Rails/LexicallyScopedActionFilter:
+  Enabled: false
+
+RSpec/NestedGroups:
+  Max: 10
+
+RSpec/ExampleLength:
+  Enabled: false
+
+RSpec/MessageSpies:
+  Enabled: false
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 16
+  Exclude:
+    - spec/services/delivery_service_spec.rb
