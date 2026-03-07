@@ -1,7 +1,13 @@
+# frozen_string_literal: true
+
 class MarkCartAsAbandonedJob
   include Sidekiq::Job
 
-  def perform(*args)
-    # TODO Impletemente um Job para gerenciar, marcar como abandonado. E remover carrinhos sem interação. 
+  def perform
+    inactive_carts = Cart.active.inactive
+    inactive_carts.find_each(&:mark_as_abandoned!)
+    Rails.logger.info(
+      "[#{self.class.name}]: #{inactive_carts.count} was marked as inactive"
+    )
   end
 end

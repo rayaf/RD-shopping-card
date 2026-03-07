@@ -7,3 +7,15 @@
   - mailers
   - active_storage_analysis
   - active_storage_purge
+
+:scheduler:
+  :schedule:
+    mark_cart_as_abandoned:
+      cron: "0 * * * *"
+      class: MarkCartAsAbandonedJob
+      description: "Marca carrinhos sem interação há 3 horas como abandonados"
+
+    cleanup_abandoned_carts:
+      cron: "0 0 * * *"
+      class: RemoveAbandonedCartsJob
+      description: "Remove carrinhos abandonados há mais de 7 dias"
