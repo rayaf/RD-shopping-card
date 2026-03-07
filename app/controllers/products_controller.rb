@@ -1,19 +1,18 @@
-class ProductsController < ApplicationController
-  before_action :set_product, only: %i[ show update destroy ]
+# frozen_string_literal: true
 
-  # GET /products
+class ProductsController < ApplicationController
+  before_action :set_product, only: %i[show update destroy]
+
   def index
     @products = Product.all
 
     render json: @products
   end
 
-  # GET /products/1
   def show
     render json: @product
   end
 
-  # POST /products
   def create
     @product = Product.new(product_params)
 
@@ -24,7 +23,6 @@ class ProductsController < ApplicationController
     end
   end
 
-  # PATCH/PUT /products/1
   def update
     if @product.update(product_params)
       render json: @product
@@ -33,19 +31,17 @@ class ProductsController < ApplicationController
     end
   end
 
-  # DELETE /products/1
   def destroy
     @product.destroy!
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_product
-      @product = Product.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def product_params
-      params.require(:product).permit(:name, :price)
-    end
+  def set_product
+    @product = Product.find(params[:id])
+  end
+
+  def product_params
+    params.require(:product).permit(:name, :price)
+  end
 end
