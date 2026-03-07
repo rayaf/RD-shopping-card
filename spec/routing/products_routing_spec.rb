@@ -1,29 +1,31 @@
-require "rails_helper"
+# frozen_string_literal: true
 
-RSpec.describe ProductsController, type: :routing do
-  describe "routing" do
-    it "routes to #index" do
-      expect(get: "/products").to route_to("products#index")
+require 'rails_helper'
+
+RSpec.describe ProductsController do
+  describe 'routes' do
+    it 'routes GET /products to products#index' do
+      expect(get: '/products').to route_to('products#index')
     end
 
-    it "routes to #show" do
-      expect(get: "/products/1").to route_to("products#show", id: "1")
+    it 'routes GET /products/:id to products#show' do
+      expect(get: '/products/1').to route_to('products#show', id: '1')
     end
 
-    it "routes to #create" do
-      expect(post: "/products").to route_to("products#create")
+    it 'routes POST /products to products#create' do
+      expect(post: '/products').to route_to('products#create')
     end
 
-    it "routes to #update via PUT" do
-      expect(put: "/products/1").to route_to("products#update", id: "1")
+    it 'routes PATCH /products/:id to products#update' do
+      expect(patch: '/products/1').to route_to('products#update', id: '1')
     end
 
-    it "routes to #update via PATCH" do
-      expect(patch: "/products/1").to route_to("products#update", id: "1")
+    it 'routes PUT /products/:id to products#update' do
+      expect(put: '/products/1').to route_to('products#update', id: '1')
     end
 
-    it "routes to #destroy" do
-      expect(delete: "/products/1").to route_to("products#destroy", id: "1")
+    it 'routes DELETE /products/:id to products#destroy' do
+      expect(delete: '/products/1').to route_to('products#destroy', id: '1')
     end
   end
 end
